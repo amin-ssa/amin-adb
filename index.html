@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script src="https://5gvci.com/act/files/tag.min.js?z=11119968" data-cfasync="false" async></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم – Hicham Y Saif</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- LOGIN SCREEN -->
+  <div id="screen-login" class="screen">
+    <div class="login-card">
+      <div class="login-logo">⚡ <span>Hicham <span class="gold">Y</span> Saif</span></div>
+      <div class="login-icon">🔐</div>
+      <h1>لوحة التحكم</h1>
+      <p>أدخل رمز الدخول للمتابعة</p>
+
+      <div class="code-input-wrapper" id="code-wrapper">
+        <input type="password" id="admin-code-input"
+          class="code-input" placeholder="أدخل رمز الدخول"
+          maxlength="20" autocomplete="off" />
+        <div class="code-underline"></div>
+      </div>
+
+      <p class="code-error hidden" id="code-error">❌ رمز الدخول غير صحيح</p>
+
+      <button class="enter-btn" id="btn-enter-code">
+        <span>دخول</span> <span class="arrow">←</span>
+      </button>
+      <p class="login-note">🔒 للمسؤولين المخوّلين فقط</p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="screen-dashboard" class="screen hidden">
+    <!-- Navbar -->
+    <nav class="admin-nav">
+      <div class="nav-brand">⚡ <span>Admin <span class="gold">Panel</span></span></div>
+      <div class="nav-user" id="nav-user-info"></div>
+      <div class="nav-stats">
+        <span class="nstat" id="ns-pending">⏳ <b id="cnt-pending">0</b> انتظار</span>
+        <span class="nstat approved" id="ns-approved">✅ <b id="cnt-approved">0</b> موافقة</span>
+        <span class="nstat rejected" id="ns-rejected">❌ <b id="cnt-rejected">0</b> رفض</span>
+      </div>
+      <button class="logout-btn" id="btn-logout">تسجيل الخروج</button>
+    </nav>
+
+    <!-- Filter tabs -->
+    <div class="filter-bar">
+      <button class="ftab active" data-filter="all">📋 الكل</button>
+      <button class="ftab" data-filter="pending">⏳ انتظار</button>
+      <button class="ftab" data-filter="approved">✅ موافق</button>
+      <button class="ftab" data-filter="rejected">❌ مرفوض</button>
+    </div>
+
+    <!-- Orders list -->
+    <div class="orders-container">
+      <div class="orders-grid" id="orders-grid">
+        <div class="loading-state">
+          <div class="loader"></div>
+          <p>جارٍ تحميل الطلبات…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp }              from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInAnonymously, signOut, onAuthStateChanged }
+                                           from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, onSnapshot, doc, updateDoc, orderBy, query }
+                                           from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const cfg = {
+      apiKey:"AIzaSyCmqVaIZt9R7reA8mHKeBVT1jwJmaVtRWc",
+      authDomain:"hicham-y-saif.firebaseapp.com",
+      projectId:"hicham-y-saif",
+      storageBucket:"hicham-y-saif.firebasestorage.app",
+      messagingSenderId:"961615978795",
+      appId:"1:961615978795:web:ee0c58236b3791e701a56e"
+    };
+
+    const app      = initializeApp(cfg);
+    const auth     = getAuth(app);
+    const db       = getFirestore(app);
+
+    window.__adminAuth = { auth, db, signInAnonymously, signOut, onAuthStateChanged, collection, onSnapshot, doc, updateDoc, orderBy, query };
+    window.dispatchEvent(new Event('admin-ready'));
+  </script>
+  <script src="anti-adblock.js"></script>
+  <script src="../hicham-y-saif/bg-3d.js"></script>
+  <script src="admin.js"></script>
+  <!-- Ads -->
+  <script>(function(s){s.dataset.zone='11119905',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <script>(function(s){s.dataset.zone='11119966',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</body>
+</html>
